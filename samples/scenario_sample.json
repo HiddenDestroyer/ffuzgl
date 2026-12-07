@@ -1,0 +1,121 @@
+{
+  "accounts": {
+    "default": {
+      "balance": 10000.0,
+      "equity": 10000.0,
+      "margin": 0,
+      "free_margin": 10000.0,
+      "credit": 0.0,
+      "profit": 0.0,
+      "margin_level": 0,
+      "leverage": 100,
+      "currency": "USD",
+      "free_margin_mode": 0,
+      "stop_out_level": 0,
+      "stop_out_mode": 0,
+      "company": "PXTester",
+      "name": "Scenario Demo",
+      "number": "000",
+      "server": "PXTester",
+      "trade_mode": 0,
+      "limit_orders": 500,
+      "margin_so_mode": 0,
+      "trade_allowed": true,
+      "trade_expert": 1,
+      "margin_so_call": 0.0,
+      "margin_so_so": 0.0,
+      "commission": 0.0
+    }
+  },
+  "symbols": {
+    "USDCHF": {
+      "symbol": "USDCHF",
+      "spread": 15,
+      "digits": 5,
+      "stop_level": 0,
+      "volume_min": 0.01,
+      "trade_contract_size": 100000,
+      "point": 0.00001,
+      "currency_profit": "CHF",
+      "currency_base": "USD",
+      "currency_margin": "USD"
+    }
+  },
+  "tests": {
+    "scenario_demo": {
+      "symbol": "USDCHF",
+      "account": "default",
+      "tick_data": "./synthetic_usdchf_m1.csv",
+      "start_time": "2021-03-15T00:00:00Z",
+      "end_time": "2021-03-18T00:00:00Z",
+      "scenario": {
+        "initial_state": {
+          "account_overrides": {
+            "balance": 8000,
+            "equity": 8000,
+            "free_margin": 8000
+          },
+          "orders": [
+            {
+              "kind": "market",
+              "side": "buy",
+              "volume": 0.2,
+              "open_price": 0.9234,
+              "stop_loss": 0.922,
+              "take_profit": 0.926,
+              "comment": "seed long",
+              "count_in_report": false
+            },
+            {
+              "kind": "pending",
+              "side": "sell_stop",
+              "volume": 0.1,
+              "open_price": 0.921,
+              "stop_loss": 0.9225,
+              "take_profit": 0.918
+            }
+          ]
+        },
+        "events": [
+          {
+            "id": "flash_crash",
+            "phase": "pre_tick",
+            "at": "2021-03-16T10:05:00Z",
+            "action": "mutate_tick",
+            "params": {
+              "low": 0.91,
+              "high": 0.924,
+              "close": 0.912,
+              "bid": 0.91195,
+              "ask": 0.9125
+            }
+          },
+          {
+            "id": "wide_spread",
+            "phase": "pre_tick",
+            "from": "2021-03-16T10:05:00Z",
+            "to": "2021-03-16T10:10:00Z",
+            "action": "override_spread",
+            "once": false,
+            "params": {
+              "spread_point": 80
+            }
+          },
+          {
+            "id": "manual_hedge",
+            "phase": "post_order_processing",
+            "at_tick": 50,
+            "action": "place_order",
+            "params": {
+              "kind": "market",
+              "side": "sell",
+              "volume": 0.1,
+              "comment": "scenario hedge",
+              "count_in_report": false
+            }
+          }
+        ]
+      }
+    }
+  }
+}

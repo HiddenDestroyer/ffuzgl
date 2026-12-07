@@ -1,0 +1,220 @@
+[
+  {
+    "build_config": {
+      "version": "v1.0alpha",
+      "name": "SampleStrategy",
+      "trading": {
+        "variables": {
+          "timeframe_d1": { "type": "timeframe", "value": "d1", "name": "timeframe_d1", "required": true,
+                         "script_settings": true,
+                         "valid": [{"condition": "not %obj", "errmsg": "Invalid timeframe"}]
+          },
+          "timeframe": { "type": "timeframe", "value": "H1", "name": "timeframe", "required": true,
+                         "script_settings": true,
+                         "valid": [{"condition": "not %obj", "errmsg": "Invalid timeframe"}]
+          },
+          "adx": { "type": "int", "value": 20},
+          "adx_period": { "type": "int", "value": 5},
+          "near_period": { "type": "int", "value": 60},
+          "far_period": { "type": "int", "value": 90}
+        },
+        "symbols": {
+          "current_symbol_d1": {
+            "symbol": 0,
+            "timeframe": "@variables.timeframe_d1",
+            "size": 60
+          },
+          "current_symbol": {
+            "symbol": 0,
+            "timeframe": "@var.timeframe",
+            "size": 60
+          }
+        },
+        "functions": {
+            "adx": {"module": "indicator", "name": "ADX",
+              "params": {"symbol_data": "@symbols.current_symbol_d1", "period": "@var.adx_period", "shift": 0}
+            },
+            "ma_near": {"module": "indicator", "name": "MA",
+              "params": {"price_data": "@symbols.current_symbol.close", "period": "@var.near_period", "shift": 0, "matype": 0}
+            },
+            "ma_far": {"module": "indicator", "name": "MA",
+              "params": {"price_data": "@symbols.current_symbol.close", "period": "@var.far_period", "shift": 0, "matype": 0}
+            },
+            "tema_near": {"module": "indicator", "name": "TEMA",
+              "params": {"price_data": "@symbols.current_symbol.close", "period": "@var.near_period", "shift": 0}
+            },
+            "tema_far": {"module": "indicator", "name": "TEMA",
+              "params": {"price_data": "@sym.current_symbol.close", "period": "@var.far_period", "shift": 0}
+            }
+        },
+        "entry": {
+          "order0": {
+            "script_settings": false,
+            "positions": {"type": "volume", "volume": 1.0},
+            "take_profit": {"type": "pips", "pips": 80},
+            "stop_loss":  {"type": "pips", "pips": 60}
+          },
+          "order1": {
+            "positions": {"type": "volume", "volume": 1.0},
+            "take_profit": {"type": "money", "money": 60},
+            "stop_loss":  {"type": "money", "money": -10}
+          },
+          "order2": {
+            "positions": {"type": "volume", "volume": 1.0},
+            "take_profit": {"type": "percent", "percent": "10%", "source": "balance"},
+            "stop_loss":  {"type": "percent", "percent": "-1%", "source": "balance"}
+          },
+          "order3": {
+            "positions": {"type": "volume", "volume": 1.0},
+            "take_profit": {"type": "pl-ratio", "ratio": 4},
+            "stop_loss":  {"type": "percent", "percent": "-1%", "source": "balance"}
+          },
+          "order4": {
+            "positions": {"type": "volume", "volume": 1.0},
+            "take_profit": {"type": "percent", "percent": "10%", "source": "balance"},
+            "stop_loss":  {"type": "pl-ratio", "ratio": 0.3}
+          },
+          "order5": {
+            "positions": {"type": "volume", "volume": 1.0},
+//            "take_profit": {"type": "percent", "percent": "100%", "source": "atr", "period": 5, "timeframe": "d1"},
+            "take_profit": {"type": "percent", "percent": "100%", "source": {"name": "atr", "params": {"period": 5, "timeframe": "d1"}}},
+            "stop_loss":  {"type": "percent", "percent": "-1%", "source": "balance"}
+          },
+          "order6": {
+            "positions": {"type": "volume", "volume": 1.0},
+            "take_profit": {"type": "pl-ratio", "ratio": 1.5},
+            "stop_loss": {"type": "percent", "percent": "-100%", "source": {"name": "atr", "params": {"period": 5, "timeframe": "d1"}}}
+          },
+          "order7": {
+            "positions": {"type": "money", "money": 100},
+            "take_profit": {"type": "pips", "pips": 80},
+            "stop_loss":  {"type": "pips", "pips": 60}
+          },
+          "order8": {
+            "positions": {"type": "money", "money": -30},
+            "take_profit": {"type": "pips", "pips": 80},
+            "stop_loss":  {"type": "pips", "pips": 60}
+          },
+          "order9": {
+            "positions": {"type": "money", "money": 100},
+            "take_profit": {"type": "pl-ratio", "ratio": 1.5},
+            "stop_loss":  {"type": "pips", "pips": 60}
+          },
+          "order10": {
+            "positions": {"type": "percent", "percent": "10%"},
+            "take_profit": {"type": "pips", "pips": 80},
+            "stop_loss":  {"type": "pips", "pips": 60}
+          },
+          "order11": {
+            "positions": {"type": "percent", "percent": "10%"},
+            "take_profit": {"type": "pl-ratio", "ratio": 1.5},
+            "stop_loss": {"type": "percent", "percent": "-100%", "source": {"name": "atr", "params": {"period": 5, "timeframe": "d1"}}}
+          },
+          "order": {
+            "positions": {"type": "percent", "percent": "-2%"},
+            "take_profit": {"type": "percent", "percent": "100%", "source": {"name": "atr", "params": {"period": 5, "timeframe": "d1", "shift": 1}}},
+            "stop_loss":  {"type": "pl-ratio", "ratio": 0.3}
+          },
+          "order13": {
+            "positions": {"type": "volume", "volume": 1.0, "martingale": true},
+            "take_profit": {"type": "money", "money": 60},
+            "stop_loss":  {"type": "money", "money": -10}
+          },
+          "order14": {
+            "positions": {"type": "volume", "volume": 1, "martingale": {"multiplier": 2}},
+            "take_profit": {"type": "money", "money": 60},
+            "stop_loss":  {"type": "money", "money": -10}
+          },
+          "order15": {
+            "positions": {"type": "percent", "percent": "10%", "martingale": true},
+            "take_profit": {"type": "pl-ratio", "ratio": 1.5},
+            "stop_loss": {"type": "percent", "percent": "-10%", "source": {"name": "atr", "params": {"period": 5, "timeframe": "d1"}}}
+          },
+          "long": {
+            "condition": [
+                  ["@functions.adx", ">", "@var.adx"], "and", ["@functions.ma_near", ">", "@functions.ma_far"], "and", ["@functions.tema_near", ">", "@functions.tema_far"],
+                    "and", [["@functions.adx", ">", "@var.adx"], "or", ["@func.ma_near", ">", "@functions.ma_far"]]
+            ],
+            "condition0": [
+              {"op": "and",
+                "values": [
+                  ["@functions.adx", ">", "@var.adx"],
+                  ["@functions.ma_near", ">", "@functions.ma_far"],
+                  ["@functions.tema_near", ">", "@functions.tema_far"],
+                  {"op": "or",
+                        "values": [
+                            ["@functions.adx", ">", "@var.adx"],
+                            ["@func.ma_near", ">", "@functions.ma_far"]
+                        ]
+                  }
+                ]
+              }
+            ]
+          },
+          "short": {
+            "condition": "indicator.ADX(@symbols.current_symbol_d1, @var.adx_period, 0) < @var.adx and indicator.MA(@symbols.current_symbol.close, @var.near_period, 0, 0) < indicator.MA(@symbols.current_symbol.close, @var.far_period, 0, 0)",
+            "condition0": [
+              {"op": "and", "values": [
+                ["@functions.adx", "<", "@var.adx"],
+                ["@functions.ma_near", "<", "@functions.ma_far"]
+              ]}
+            ]
+          }
+        },
+        "exit": {
+          "long": {
+            "condition": [["@functions.adx", "<", "@var.adx"], "and", ["@functions.ma_near", "<", "@functions.ma_far"], "and", [["@functions.adx", "<", "@var.adx"], "or",
+              ["@functions.ma_near", "<", "@functions.ma_far"]]],
+            "condition0": [
+              {"op": "and",
+                "values": [
+                  ["@functions.adx", "<", "@var.adx"],
+                  ["@functions.ma_near", "<", "@functions.ma_far"],
+                  {"op": "or",
+                        "values": [
+                            ["@functions.adx", "<", "@var.adx"],
+                            ["@functions.ma_near", "<", "@functions.ma_far"]
+                        ]
+                  }
+                ]
+              }
+            ]
+          },
+          "short": {
+            "condition": [["@functions.adx", ">", "@var.adx"], "and", ["@functions.ma_near", ">", "@functions.ma_far"]],
+            "condition0": [
+              {"op": "and", "values": [
+                ["@functions.adx", ">", "@var.adx"],
+                ["@functions.ma_near", ">", "@functions.ma_far"]
+              ]}
+            ]
+          }
+        },
+        "options": {
+          "enable_trailing_profit": { "value": true,
+            "script_settings": true
+          },
+          "enable_weekend_holding": { "value": false,
+            "script_settings": true
+          },
+          "enable_night_open": { "value": true,
+            "script_settings": true
+          },
+          "enable_night_holding": { "value": true,
+            "script_settings": true
+          },
+          "enable_group_across_days": { "value": true,
+            "script_settings": true
+          },
+          "enable_open_crossing": { "value": true,
+            "script_settings": true
+          }
+        }
+      },
+      "coding": {
+        "template": {"package": "pixiu", "name": "DefaultStrategy", "version": "1.07.00"}
+        }
+
+    }
+  }
+]
